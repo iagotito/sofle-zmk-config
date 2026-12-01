@@ -15,10 +15,11 @@
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 20   // default: 10
 #define ZMK_MOUSE_SCRL_VAL 60
 #define BASE 0
-#define LOWER 1
-#define RAISE 2
-#define ADJUST 3
-#define GAME 4
+#define NAV  1
+#define SYM  2
+#define ADJ  3
+#define JMP  4
+#define OSL  5
 
 / {
     macros {
@@ -73,6 +74,13 @@
             #binding-cells = <0>;
             bindings = <&kp LS(I) &kp A &kp G &kp O &kp SPACE &kp LS(T) &kp I &kp T &kp O &kp SPACE &kp LS(O) &kp L &kp I &kp V &kp E &kp I &kp R &kp A>;
             label = "NAME";
+        };
+
+        macro_three_backticks: macro_three_backticks {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp GRAVE &kp GRAVE &kp GRAVE &kp GRAVE &kp GRAVE &kp GRAVE>;
+            label = "MACRO_THREE_BACKTICKS";
         };
     };
 
@@ -207,6 +215,38 @@
             bindings = <&kp TAB>;
             key-positions = <38 39>;
         };
+
+        // Layer combos copied from klotz (positions remapped to sofle)
+
+        combo_three_backticks {
+            bindings = <&macro_three_backticks>;
+            key-positions = <41 40>;
+            layers = <1>;
+        };
+
+        combo_reset_layer {
+            bindings = <&to 0>;
+            key-positions = <54 55>;
+            layers = <5>;
+        };
+
+        alt_lol_combo {
+            bindings = <&kp LEFT_ALT>;
+            key-positions = <56 55>;
+            layers = <5>;
+        };
+
+        shop_lol_combo {
+            bindings = <&kp P>;
+            key-positions = <18 30>;
+            layers = <5>;
+        };
+
+        base_lol_combo {
+            bindings = <&kp B>;
+            key-positions = <44 30>;
+            layers = <5>;
+        };
     };
 
     keymap {
@@ -227,7 +267,7 @@
 &kp ESC  &kp Q         &kp W         &kp E          &kp R               &kp T                                        &kp Y        &kp U                &kp I          &kp O             &kp P            &kp BACKSPACE
 &kp TAB  &lhrm LCMD A  &lhrm LALT S  &lhrm LCTRL D  &lhrs LEFT_SHIFT F  &kp G                                        &kp H        &rhrs RIGHT_SHIFT J  &rhrm RCTRL K  &rhrm LEFT_ALT L  &rhrm RCMD APOS  &kp MINUS
 &none    &kp Z         &kp X         &kp C          &kp V               &kp B        &kp C_MUTE    &none             &kp N        &kp M                &kp COMMA      &kp DOT           &kp FSLH         &kp LGUI
-                       &none         &none          &kp TAB             &lt 1 ENTER  &lt 2 ESC     &lkm 2 BACKSPACE  &lt 1 SPACE  &kp BACKSPACE        &none          &none
+                       &none         &none          &kp TAB             &lt 3 ENTER  &lt 2 ESC     &lkm 2 BACKSPACE  &lt 1 SPACE  &kp BACKSPACE        &none          &none
             >;
 
             sensor-bindings =
@@ -238,75 +278,76 @@
         num_layer {
             display-name = "num";
 
-            // TODO: Some binds are waiting for shifted keycode support.
-            // ------------------------------------------------------------------------------------------------------------
-            // |       |  F1 |  F2 |  F3  |  F4  |  F5  |                   |  F6  |  F7   |  F8   |  F9  |  F10  |  F11  |
-            // |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |  F12  |
-            // |       |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |   |   |
-            // |       |  =  |  -  |  +   |  {   |  }   |        |  |       |  [   |  ]    |  ;    |  :   |   \   |       |
-            //               |     |      |      |      |        |  |       |      |       |       |      |
-
             bindings = <
-&trans  &trans       &trans         &trans                &trans                 &trans                       &trans     &trans  &trans  &trans  &trans        &trans
-&trans  &kp EXCL     &kp AT         &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp PIPE                     &kp PLUS   &kp N7  &kp N8  &kp N9  &kp ASTERISK  &trans
-&trans  &kp HASH     &kp DOLLAR     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp CARET                    &kp MINUS  &kp N4  &kp N5  &kp N6  &kp COLON     &trans
-&trans  &kp PERCENT  &kp AMPERSAND  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp GRAVE  &trans    &trans  &kp EQUAL  &kp N1  &kp N2  &kp N3  &kp BSLH      &trans
-                     &trans         &trans                &trans                 &trans     &trans    &trans  &trans     &kp N0  &trans  &trans
+&trans  &trans           &trans         &trans                &trans                 &trans                         &trans     &trans  &trans  &trans  &trans        &trans
+&trans  &kp EXCLAMATION  &kp AT_SIGN    &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp PIPE                       &kp PLUS   &kp N7  &kp N8  &kp N9  &kp ASTERISK  &trans
+&trans  &kp HASH         &kp DOLLAR     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH                  &kp MINUS  &kp N4  &kp N5  &kp N6  &kp N0        &trans
+&trans  &kp PERCENT      &kp AMPERSAND  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp GRAVE      &trans  &trans  &kp EQUAL  &kp N1  &kp N2  &kp N3  &trans        &trans
+                         &trans         &trans                &trans                 &trans         &trans  &none   &none      &trans  &trans  &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings =
+                <&inc_dec_kp UP_ARROW DOWN_ARROW>,
+                <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
         };
 
         nav_layer {
             display-name = "nav";
 
-            // ------------------------------------------------------------------------------------------------------------
-            // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
-            // |       | INS  | PSCR | GUI   |       |      |                | PGUP |      |   ^   |      |       |       |
-            // |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
-            // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      | TPS  | TNS  |       |      |       |       |
-            //                |      |       |       |      |      |  |      |      |      |       |      |
-
             bindings = <
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                              &trans          &name       &email         &phone        &trans     &to 3
-&trans      &kp F1        &kp F2        &kp F3        &kp F4        &caps_word                                &msc SCRL_UP    &kp HOME    &kp PAGE_DOWN  &kp PG_UP     &kp END    &to 4
-&trans      &kp F5        &kp F6        &kp F7        &kp F8        &kp CLCK                                  &msc SCRL_DOWN  &kp LEFT    &kp DOWN       &kp UP_ARROW  &kp RIGHT  &to 5
-&trans      &kp F9        &kp F10       &kp F11       &kp F12       &kp PSCRN     &kp C_PLAY_PAUSE    &trans  &kp K_CUT       &kp K_COPY  &kp K_PASTE    &trans        &trans     &trans
-                          &trans        &trans        &trans        &trans        &trans              &trans  &trans          &trans      &trans         &trans
+&trans  &trans        &trans          &trans     &trans     &trans                           &trans    &trans          &trans          &trans         &trans           &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1    &none      &none      &kp CAPSLOCK                     &email            &kp HOME        &kp PAGE_DOWN   &kp PAGE_UP    &kp END          &trans
+&trans  &kp LEFT_GUI  &kp LALT        &kp LCTRL  &kp LSHFT  &none                            &name             &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW   &kp RIGHT_ARROW  &trans
+&trans  &bt BT_CLR    &bt BT_CLR_ALL  &none      &none      &kp PRINTSCREEN  &trans  &trans  &phone            &kp LC(C)       &kp LC(V)       &kp LC(RS(V))  &kp PRINTSCREEN  &trans
+                      &trans          &trans     &trans     &trans           &trans  &none   &kp C_PLAY_PAUSE  &trans          &trans          &trans
             >;
 
             sensor-bindings =
-                <&inc_dec_kp C_NEXT C_PREV>,
-                <&inc_dec_kp PG_UP PG_DN>;
+                <&inc_dec_kp PG_UP PAGE_DOWN>,
+                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
-        mirror_game {
+        fn_layer {
+            display-name = "fn";
+
             bindings = <
-&kp N6  &kp N7  &kp N8     &kp N9   &kp N0    &to 0                        &kp ESC    &kp N1     &kp N2    &kp N3  &kp N4  &kp N5
-&kp Y   &kp U   &kp I      &kp O    &kp P     &trans                       &kp TAB    &kp Q      &kp W     &kp E   &kp R   &kp T
-&kp H   &kp J   &kp K      &kp L    &kp SEMI  &trans                       &kp CAPS   &kp A      &kp S     &kp D   &kp F   &kp G
-&kp N   &kp M   &kp COMMA  &kp DOT  &kp FSLH  &trans  &to 0     &kp LALT   &kp LALT   &kp Z      &kp X     &kp C   &kp V   &kp B
-                &trans     &trans   &trans    &trans  &trans    &kp LCTRL  &kp SPACE  &kp LSHFT  &kp LALT  &trans
+&trans  &trans  &trans   &trans   &trans   &trans                  &trans      &trans        &trans        &trans  &trans  &trans
+&trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans                  &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &trans  &trans  &trans
+&trans  &kp F5  &kp F6   &kp F7   &kp F8   &trans                  &trans      &trans        &trans        &trans  &to 5   &trans
+&trans  &kp F9  &kp F10  &kp F11  &kp F12  &trans  &trans  &trans  &trans      &trans        &trans        &trans  &to 0   &trans
+                &trans   &trans   &trans   &trans  &trans  &none   &none       &trans        &trans        &trans
             >;
+
+            sensor-bindings =
+                <&inc_dec_kp PG_UP PAGE_DOWN>,
+                <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
-        without_hrm {
+        adjust_mouse_layer {
+            display-name = "mouse";
+
             bindings = <
-&kp ESC   &kp N1  &kp N2        &kp N3     &kp N4          &kp N5                                   &kp N6     &kp N7      &kp N8         &kp N9   &kp N0    &kp ESCAPE
-&kp TAB   &kp Q   &kp W         &kp E      &kp R           &kp T                                    &kp Y      &kp U       &kp I          &kp O    &kp P     &kp BACKSPACE
-&kp CAPS  &kp A   &kp S         &kp D      &kp F           &kp G                                    &kp H      &kp J       &kp K          &kp L    &kp SQT   &kp MINUS
-&trans    &kp Z   &kp X         &kp C      &kp V           &kp B      &to 0            &trans       &kp N      &kp M       &kp COMMA      &kp DOT  &kp FSLH  &kp UNDERSCORE
-                  &kp LEFT_ALT  &kp LCTRL  &kp LEFT_SHIFT  &kp ENTER  &kp BACKSPACE    &lt 2 RCTRL  &kp SPACE  &kp RSHIFT  &kp RIGHT_ALT  &kp TAB
+&trans  &trans        &trans        &trans        &trans        &trans                             &trans     &trans          &trans          &trans        &trans           &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR                         &trans     &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
+&trans  &kp LGUI      &kp LALT      &kp LCTRL     &kp LSHFT     &trans                             &mkp MB1   &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &trans
+&trans  &bt BT_NXT    &bt BT_PRV    &trans        &trans        &bt BT_CLR_ALL  &trans  &trans     &mkp MCLK  &trans          &trans          &trans        &trans           &trans
+                      &trans        &trans        &trans        &trans          &trans  &mkp LCLK  &mkp RCLK  &trans          &trans          &trans
             >;
+
+            sensor-bindings =
+                <&inc_dec_kp PG_UP PAGE_DOWN>,
+                <&inc_dec_kp PAGE_UP PAGE_DOWN>;
         };
 
         lol {
+            display-name = "lol";
+
             bindings = <
-&to 0   &trans  &trans  &trans  &trans  &trans                       &kp F1     &kp F2     &kp F3    &kp F4     &kp F5  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                       &kp Y      &kp N1     &kp N2    &kp N3     &kp N4  &kp P
-&trans  &trans  &trans  &trans  &trans  &trans                       &kp H      &kp Q      &kp W     &kp E      &kp R   &kp T
-&trans  &trans  &trans  &trans  &trans  &trans  &to 0     &trans     &kp TAB    &kp A      &kp S     &kp D      &kp F   &kp C
-                &trans  &trans  &trans  &trans  &trans    &kp RCTRL  &kp SPACE  &kp LSHFT  &kp LALT  &kp RSHFT
+&trans  &trans  &trans  &trans  &trans  &trans                     &trans     &trans  &trans  &trans  &trans  &trans
+&trans  &kp P   &trans  &trans  &trans  &trans                     &kp Y      &kp N1  &kp N2  &kp N3  &kp N4  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                     &kp TAB    &kp Q   &kp W   &kp E   &kp R   &trans
+&trans  &kp B   &trans  &trans  &trans  &trans  &trans  &trans     &kp LSHFT  &kp A   &kp S   &kp D   &kp F   &trans
+                &trans  &trans  &trans  &trans  &trans  &kp LCTRL  &kp SPACE  &trans  &trans  &trans
             >;
         };
     };
